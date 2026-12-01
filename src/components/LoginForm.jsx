@@ -8,7 +8,9 @@ export default function LoginForm({ onSuccess }) {
   });
 
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [recovering, setRecovering] = useState(false);
 
   const handleChange = ({ target }) => {
     setForm({
@@ -71,6 +73,39 @@ export default function LoginForm({ onSuccess }) {
     }
   };
 
+  const handlePasswordRecovery = async () => {
+    setError("");
+    setMessage("");
+
+    if (!form.email.trim()) {
+      setError("Ingresá tu correo electrónico para enviarte el enlace.");
+      return;
+    }
+
+    setRecovering(true);
+
+    try {
+      const redirectTo = `${window.location.origin}/restablecer-contrasena`;
+      const { error } = await supabase.auth.resetPasswordForEmail(
+        form.email.trim(),
+        { redirectTo }
+      );
+
+      if (error) throw error;
+
+      setMessage(
+        "Si existe una cuenta con ese correo, te enviaremos un enlace para cambiar la contraseña. Revisá también la carpeta de spam."
+      );
+    } catch (recoveryError) {
+      console.error(recoveryError);
+      setError(
+        "No se pudo enviar el enlace. Revisá que el correo sea válido e intentá de nuevo."
+      );
+    } finally {
+      setRecovering(false);
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
@@ -107,9 +142,9 @@ export default function LoginForm({ onSuccess }) {
         />
       </div>
 
-      {error && (
-        <p className="text-sm text-red-400">
-          {error}
+      {(error || message) && (
+        <p className={`text-sm ${error ? "text-red-400" : "text-green-400"}`}>
+          {error || message}
         </p>
       )}
 
@@ -123,9 +158,11 @@ export default function LoginForm({ onSuccess }) {
 
       <button
         type="button"
+        onClick={handlePasswordRecovery}
+        disabled={loading || recovering}
         className="w-full text-sm text-gray-400 transition hover:text-white"
       >
-        ¿Olvidaste tu contraseña?
+        {recovering ? "Enviando enlace..." : "¿Olvidaste tu contraseña?"}
       </button>
     </form>
   );

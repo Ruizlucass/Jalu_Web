@@ -5,6 +5,7 @@ import Pedidos from "./pages/Pedidos.jsx";
 import Reservas from "./pages/Reservas.jsx";
 import SobreNosotros from "./pages/SobreNosotros.jsx";
 import Login from "./pages/Login.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 import Register from "./pages/Register.jsx";
 import ArabeLibre from "./pages/ArabeLibre.jsx";
 import MisSolicitudes from "./pages/MisSolicitudes.jsx";
@@ -112,6 +113,10 @@ export default function App() {
 
   if (pathname === "/login") {
     return <Login />;
+  }
+
+  if (pathname === "/restablecer-contrasena") {
+    return <ResetPassword />;
   }
 
   if (pathname === "/register") {
