@@ -268,7 +268,7 @@ export default function Reservas() {
     }
 
     if (telefonoNumeros.length !== 10) {
-      setError("Ingresá un teléfono válido de 10 dígitos. Ejemplo: 3816135274.");
+      setError("Ingresá un teléfono válido de 10 dígitos. Ejemplo: 381 y 7 dígitos.");
       return;
     }
 
@@ -656,11 +656,11 @@ export default function Reservas() {
                   name="telefono"
                   value={form.telefono}
                   onChange={handleChange}
-                  placeholder="3816135274"
+                  placeholder="381+++++++"
                   maxLength={10}
                   inputMode="numeric"
                   pattern="[0-9]{10}"
-                  autoComplete="tel"
+                  autoComplete="off"
                   required
                   className="w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-[#e71921]"
                 />

@@ -63,7 +63,9 @@ export default function Pedidos() {
 
     try {
       const savedForm = window.sessionStorage.getItem("jalu_pedido_form");
-      return savedForm ? { ...initialForm, ...JSON.parse(savedForm) } : initialForm;
+      if (!savedForm) return initialForm;
+      const parsedForm = JSON.parse(savedForm);
+      return { ...initialForm, ...parsedForm, telefono: "" };
     } catch {
       return initialForm;
     }
@@ -96,7 +98,7 @@ export default function Pedidos() {
     }
   }, [cart]);
 
-  // Conserva los datos personales al salir al catálogo y volver a Pedidos.
+  // Conserva el borrador al navegar; el teléfono se vuelve a ingresar al regresar a Pedidos.
   useEffect(() => {
     try {
       window.sessionStorage.setItem("jalu_pedido_form", JSON.stringify(form));
@@ -215,7 +217,7 @@ export default function Pedidos() {
     }
 
     if (name === "telefono") {
-      // Solo números: ejemplo válido 3816135274.
+      // El teléfono acepta solo números y requiere 10 dígitos.
       value = value.replace(/\D/g, "").slice(0, 10);
     }
 
@@ -293,7 +295,7 @@ export default function Pedidos() {
     }
 
     if (telefonoNumeros.length !== 10) {
-      setError("Ingresá un teléfono válido de 10 dígitos. Ejemplo: 3816135274.");
+      setError("Ingresá un teléfono válido de 10 dígitos. Ejemplo: 381 y 7 dígitos.");
       return;
     }
 
@@ -608,11 +610,11 @@ export default function Pedidos() {
                     name="telefono"
                     value={form.telefono}
                     onChange={handleChange}
-                    placeholder="3816135274"
+                    placeholder="381+++++++"
                     maxLength={10}
                     inputMode="numeric"
                     pattern="[0-9]{10}"
-                    autoComplete="tel"
+                    autoComplete="off"
                     required
                     className="w-full rounded-xl border border-white/10 bg-[#090909] px-4 py-3.5 outline-none transition focus:border-[#e71921]"
                   />
